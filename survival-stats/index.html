@@ -1,0 +1,244 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LTP Survival Stats documentation</title><meta name="claude:search" content="Full English documentation of the LTP Survival Stats plugin for Unreal Engine: installation, quick start, settings reference, multiplayer, debugging and FAQ. Long reference page with a section list on the side."><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet"><style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e121a);--ink:light-dark(#151a22,#e9edf3);--mute:light-dark(#5b6573,#9aa5b4);
+--line:light-dark(#e3e7ee,#232a36);--soft:light-dark(#f4f6f9,#151b26);--panel:#0e121a;--acc:#ff8c1a;--acc-ink:light-dark(#b85a00,#ffa64d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Roboto,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--acc-ink)}
+img{max-width:100%;height:auto;display:block}
+header{background:var(--panel);color:#fff;padding:14px max(5vw,16px);display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+header a{color:#fff;text-decoration:none}
+.brand{font-weight:700;font-size:18px;display:flex;align-items:center;gap:10px}
+.brand i{width:8px;height:24px;background:var(--acc);display:inline-block}
+header nav{display:flex;gap:18px;margin-left:auto;font-size:15px;flex-wrap:wrap}
+.hero{background:var(--panel);color:#fff;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:center;gap:clamp(20px,4vw,56px);
+padding:clamp(28px,5vw,72px) max(5vw,16px)}
+.hero h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:8px 0 16px}
+.hero p{color:#c8d0da;font-size:18px;max-width:34em;margin:0 0 22px}
+.kick{color:var(--acc);font-weight:700;font-size:15px}
+.hero img{border-radius:10px;box-shadow:0 20px 60px #0008}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:8px;font-weight:700;text-decoration:none;background:var(--acc);color:#14100a}
+.btn.ghost{background:transparent;color:#fff;outline:2px solid #ffffff55}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px;max-width:1240px;margin:auto}
+.card{border:1px solid var(--line);border-radius:12px;padding:22px;background:var(--bg);display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit}
+a.card:hover{border-color:var(--acc)}
+.card h3{margin:0;font-size:21px}
+.card p{margin:0;color:var(--mute)}
+.tag{align-self:flex-start;font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--soft);color:var(--mute)}
+.tag.on{background:var(--acc);color:#14100a}
+h2.sec{max-width:1240px;margin:0 auto 20px;font-size:32px;line-height:1.1}
+.doc{display:grid;grid-template-columns:260px minmax(0,1fr);gap:48px;max-width:1240px;margin:auto;padding:40px max(5vw,16px) 80px}
+.toc{position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);overflow:auto;font-size:14px;border-left:2px solid var(--line);padding-left:16px}
+.toc a{display:block;color:var(--mute);text-decoration:none;padding:4px 0}
+.toc a:hover,.toc a.on{color:var(--acc-ink)}
+article{max-width:780px}
+article h1{font-size:clamp(32px,4vw,44px);line-height:1.05;margin:0 0 12px}
+article h2{font-size:28px;line-height:1.15;margin:56px 0 14px;padding-top:12px;border-top:1px solid var(--line)}
+article h3{font-size:20px;margin:32px 0 10px}
+article code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}
+.code{position:relative;margin:16px 0}
+pre{background:var(--panel);color:#e9edf3;padding:18px;border-radius:10px;overflow-x:auto;font-size:14px;line-height:1.5}
+pre code{background:none;padding:0;color:inherit}
+.copy{position:absolute;top:8px;right:8px;min-height:32px;padding:0 12px;border:0;border-radius:6px;background:#2a3342;color:#fff;font:600 13px Roboto,sans-serif;cursor:pointer}
+.copy:focus-visible,.btn:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+aside{background:var(--soft);border-left:4px solid var(--acc);padding:14px 18px;border-radius:0 8px 8px 0;margin:18px 0}
+.scroll{overflow-x:auto;margin:16px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--soft)}
+footer{background:var(--panel);color:#9aa5b4;padding:28px max(5vw,16px);font-size:14px;display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
+footer a{color:#fff}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.doc{grid-template-columns:1fr;gap:0}.toc{display:none}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700}.stack td:empty{display:none}}
+</style></head><body><header><a class="brand" href="../index.html"><i></i>LT Products</a><nav><a href="../index.html#products">Products</a><a href="../interaction/index.html">LTP Interaction</a><a href="../survival-stats/index.html">LTP Survival Stats</a></nav></header><div class="doc"><nav class="toc" aria-label="Sections"><a href="#1-features">1. Features</a><a href="#2-requirements-and-supported-versions">2. Requirements and supported versions</a><a href="#3-installation">3. Installation</a><a href="#4-the-demo-map">4. The demo map</a><a href="#5-quick-start-blueprint-only">5. Quick start (Blueprint only)</a><a href="#6-tutorial-create-your-own-stat-and-effect">6. Tutorial: create your own stat and effect</a><a href="#7-stat-reference">7. Stat reference</a><a href="#8-status-effect-reference">8. Status effect reference</a><a href="#9-consumables">9. Consumables</a><a href="#10-profile-reference">10. Profile reference</a><a href="#11-temporary-modifiers-sprint-armor-backpacks">11. Temporary modifiers: sprint, armor, backpacks</a><a href="#12-temperature">12. Temperature</a><a href="#13-damage-death-and-revive">13. Damage, death and revive</a><a href="#14-hud">14. HUD</a><a href="#15-save-and-load">15. Save and load</a><a href="#16-multiplayer">16. Multiplayer</a><a href="#17-component-reference">17. Component reference</a><a href="#18-project-settings">18. Project settings</a><a href="#19-debugging">19. Debugging</a><a href="#20-performance">20. Performance</a><a href="#21-demo-character">21. Demo character</a><a href="#22-extending-in-c-and-using-it-next-to-gas">22. Extending in C++ and using it next to GAS</a><a href="#23-faq-and-troubleshooting">23. FAQ and troubleshooting</a><a href="#24-changelog">24. Changelog</a></nav><article><h1 id="ltp-survival-stats--documentation">LTP Survival Stats — Documentation</h1>
+<p><strong>Version 1.0.0 · LT Products · Unreal Engine 5.5 – 5.9</strong></p>
+<p>LTP Survival Stats gives any actor health, stamina, hunger, thirst, temperature, oxygen and <strong>any other stat you define</strong>, plus status effects such as poison or bleeding. You add one component and choose a profile. Stats, effects and consumables are Data Assets, so you can change the balance or add new ones without C++. The server runs the simulation in single player, listen server and dedicated server games.</p>
+<h2 id="1-features">1. Features</h2>
+<ul><li><strong>Stats defined by data.</strong> Six examples are included: Health, Stamina, Hunger, Thirst, Temperature and Oxygen. Add your own with a Data Asset and a Gameplay Tag.</li><li><strong>Thresholds.</strong> A stat applies an effect while it is past a value, for example <em>Hunger at 0 → Starving</em>. A margin stops the effect from flickering at the limit.</li><li><strong>Status effects</strong> with duration, stacks, instant changes, changes over time, maximum changes, immunities and effects that cancel others. 15 examples are included.</li><li><strong>Modifiers with a source</strong> for sprinting, armor or backpacks: add them by name and remove them by name.</li><li><strong>Temperature</strong> from volumes, heat sources and your own weather or day/night actor, with insulation.</li><li><strong>Consumables</strong> that work without any inventory, with a chance for each effect (dirty water has a 50% chance to poison).</li><li><strong>Damage, death and revive.</strong> Engine damage is supported, with a resistance per damage type.</li><li><strong>HUD</strong> made in UMG that builds itself from the profile. Replace it or restyle it.</li><li><strong>Save and load</strong> with one struct that goes directly into your SaveGame.</li><li><strong>Multiplayer.</strong> The server decides and clients show smooth bars. Each stat can be public or visible only to its owner.</li><li><strong>No Tick.</strong> The simulation runs on a timer.</li><li><strong>Debug commands</strong> <code>ltp.stats.*</code>.</li><li><strong>Demo map</strong> and a first/third person demo character that work in any project.</li></ul>
+<p><strong>Not included:</strong> inventory, equipment, crafting, weather or day/night cycle, respawning, animations, sounds, AI, and reviving a teammate. The plugin gives you the functions and events to connect those systems (see <a href="#13-damage-death-and-revive">section 13</a>).</p>
+<h2 id="2-requirements-and-supported-versions">2. Requirements and supported versions</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Engine</th><th>Status</th></tr></thead><tbody><tr><td>5.5</td><td>Developed and tested (single player, listen server, dedicated server)</td></tr><tr><td>5.6, 5.7, 5.8</td><td>Built by Fab for each version</td></tr><tr><td>5.9</td><td>Plugin build tested (no errors, no deprecation warnings)</td></tr></tbody></table></div>
+<ul><li>Platforms: tested on Win64. The code only uses engine modules (<code>Engine</code>, <code>NetCore</code>, <code>GameplayTags</code>, <code>UMG</code>, <code>Slate</code>, <code>DeveloperSettings</code>, <code>InputCore</code>, <code>EnhancedInput</code>), so other platforms are expected to work.</li><li>Dependencies: the engine's <strong>Enhanced Input</strong> plugin, enabled automatically and used only by the demo character. There is no third-party code or content.</li><li>C++ is <strong>not</strong> required to use the plugin.</li></ul>
+<h2 id="3-installation">3. Installation</h2>
+<ol><li>Install the plugin to your engine from the Fab library (Epic Games Launcher → <em>Library</em> → <em>Fab Library</em> → <em>Install to Engine</em>).</li><li>Open your project and enable it: <em>Edit → Plugins → search "LTP Survival Stats" → Enable</em>. Restart the editor.</li><li>In the Content Browser, open <em>Settings</em> and tick <strong>Show Plugin Content</strong>.</li><li>The content appears under <strong>LTP Survival Stats Content</strong>:</li></ol>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code data-lang="">LTP Survival Stats Content/
+├── Demo/
+│   ├── Data/DA_LTP_Stat_*               Example stats
+│   ├── Data/DA_LTP_Effect_*             Example status effects
+│   ├── Data/DA_LTP_Consumable_*         Example food, water and medicine
+│   ├── Data/DA_LTP_StatsProfile_Survival    Profile with the six stats
+│   └── Maps/Map_LTP_SurvivalStatsDemo   Demo map
+└── UI/
+    ├── WBP_LTP_StatsHUD                 Default HUD
+    ├── WBP_LTP_StatBar                  Default stat bar
+    ├── WBP_LTP_StatusEffectIcon         Default effect icon
+    └── Icons/T_LTP_Icon_*               12 icons</code></pre></div>
+<aside><strong>Copy the example assets before you edit them.</strong> Duplicate the Data Assets into your own project folder and change the copies. If you edit the originals inside the plugin, an update of the plugin replaces your changes.</aside>
+<h2 id="4-the-demo-map">4. The demo map</h2>
+<p>Open <code>Demo/Maps/Map_LTP_SurvivalStatsDemo</code> and press <strong>Play</strong>. The map uses its own game mode and character, so it works in any project.</p>
+<p><strong>Controls</strong></p>
+<div class="scroll"><table class="stack"><thead><tr><th>Action</th><th>Keyboard / mouse</th><th>Gamepad</th></tr></thead><tbody><tr><td>Move / look</td><td>WASD / mouse</td><td>Left / right stick</td></tr><tr><td>Jump (costs stamina)</td><td>Space</td><td>A (bottom face button)</td></tr><tr><td>Sprint (drains stamina)</td><td>Left Shift</td><td>Left stick click</td></tr><tr><td>Light or put out the campfire</td><td>E</td><td>X (left face button)</td></tr><tr><td>Revive yourself (demo only)</td><td>R</td><td>Y (top face button)</td></tr><tr><td>First / third person</td><td>V</td><td>Right stick click</td></tr></tbody></table></div>
+<p><strong>What to try</strong></p>
+<div class="scroll"><table class="stack"><thead><tr><th>Example</th><th>Shows</th></tr></thead><tbody><tr><td>Cooked meal</td><td>+50 hunger and <em>Well fed</em> for 30 s: +20 maximum health and slow healing</td></tr><tr><td>Spoiled meat</td><td>+20 hunger and <em>Poisoned</em></td></tr><tr><td>Clean water</td><td>+60 thirst and <em>Hydrated</em> for 30 s: stamina recovers faster</td></tr><tr><td>Dirty water</td><td>+30 thirst and a 50% chance of <em>Poisoned</em></td></tr><tr><td>Bandage</td><td>Stops <em>Bleeding</em> and heals for 6 s</td></tr><tr><td>Toxic gas</td><td>A poison stack every 3 s while you are inside, up to 3</td></tr><tr><td>Thorns</td><td><em>Bleeding</em> without a time limit: only the bandage stops it</td></tr><tr><td>Deep water</td><td>Oxygen goes down; at 0 you suffocate</td></tr><tr><td>Bed</td><td><em>Resting</em>: you recover health while you are inside</td></tr><tr><td>Snow (-20 °C) and desert (50 °C)</td><td>Temperature volumes that lead to <em>Cold</em>, <em>Freezing</em>, <em>Hot</em> and <em>Heatstroke</em></td></tr><tr><td>Campfire in the snow</td><td>A heat source that you turn on and off</td></tr></tbody></table></div>
+<p>To try it in multiplayer, use <em>Play → Number of Players: 2</em> with <em>Net Mode: Play As Client</em> or <em>Play As Listen Server</em>.</p>
+<h2 id="5-quick-start-blueprint-only">5. Quick start (Blueprint only)</h2>
+<h3 id="51-add-stats-to-your-character">5.1 Add stats to your character</h3>
+<ol><li>Open your character Blueprint and <strong>Add Component → LTP Stats</strong>.</li><li>Set <strong>Profile</strong> to <code>DA_LTP_StatsProfile_Survival</code>, or to your copy of it.</li><li>Press Play. The HUD appears for the local player, and hunger and thirst start to go down.</li></ol>
+<p>The character must <strong>replicate</strong> in multiplayer. Characters already do by default.</p>
+<h3 id="52-spend-stamina">5.2 Spend stamina</h3>
+<p>Change stats on the <strong>server</strong>. For a jump or an attack, in an event that runs on the server:</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code data-lang="">Server_Attack → LTP Stats → Try Consume (LTP.Stats.Stat.Stamina, 20)
+                 ├─ true  → do the attack
+                 └─ false → not enough stamina, nothing was spent</code></pre></div>
+<p><code>Can Afford</code> gives the same answer without spending anything. Use it on the client to grey out a button.</p>
+<h3 id="53-eat-drink-and-heal">5.3 Eat, drink and heal</h3>
+<ol><li><em>Add → Miscellaneous → Data Asset</em> → class <strong>LTP Consumable Data</strong>.</li><li>In <em>Instant Changes</em>, add <code>LTP.Stats.Stat.Hunger</code> with Amount 40.</li><li>On the server, when the player uses the item: <strong>LTP Stats → Apply Consumable</strong>.</li></ol>
+<p>This is also how you connect any inventory: call <code>Apply Consumable</code> when an item is used.</p>
+<h3 id="54-apply-an-effect">5.4 Apply an effect</h3>
+<p>On the server: <strong>LTP Stats → Apply Effect</strong> with a status effect asset, or <strong>Apply Effect To Actor</strong> if you only have a reference to the actor. For a trap or a gas cloud, call it from the overlap event.</p>
+<h3 id="55-react-to-what-happens">5.5 React to what happens</h3>
+<p>Use the events of the component in your character:</p>
+<ul><li><strong>On Effect Applied / Removed</strong> for sounds, particles or camera effects.</li><li><strong>On Stat Depleted</strong> to stop sprinting when stamina reaches 0.</li><li><strong>On Death / On Revived</strong> for animations, ragdoll or respawn.</li></ul>
+<p><code>Has State Tag</code> answers questions such as "is this character poisoned?" on every machine.</p>
+<h2 id="6-tutorial-create-your-own-stat-and-effect">6. Tutorial: create your own stat and effect</h2>
+<p>This example adds <strong>Radiation</strong>. It rises inside a contaminated area and goes down slowly outside. Above 50, the player is <strong>Irradiated</strong> and loses health.</p>
+<h3 id="61-create-the-tags">6.1 Create the tags</h3>
+<p><em>Project Settings → Project → Gameplay Tags → Manage Gameplay Tags</em>, and add:</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Tag</th><th>Used by</th></tr></thead><tbody><tr><td><code>LTP.Stats.Stat.Radiation</code></td><td>the stat</td></tr><tr><td><code>LTP.Stats.State.Irradiated</code></td><td>the effect of having too much</td></tr><tr><td><code>LTP.Stats.State.InRadiation</code></td><td>the effect of being in the area</td></tr></tbody></table></div>
+<p>You can use any other name, for example <code>MyGame.Stat.Radiation</code>.</p>
+<h3 id="62-create-the-two-effects">6.2 Create the two effects</h3>
+<p><em>Add → Miscellaneous → Data Asset</em> → class <strong>LTP Status Effect Data</strong>.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Property</th><th><code>DA_Effect_Irradiated</code></th><th><code>DA_Effect_InRadiation</code></th></tr></thead><tbody><tr><td>Effect Tag</td><td><code>LTP.Stats.State.Irradiated</code></td><td><code>LTP.Stats.State.InRadiation</code></td></tr><tr><td>Display Name</td><td>Irradiated</td><td>Contaminated area</td></tr><tr><td>Duration</td><td>0 (while the threshold is active)</td><td>0 (until it is removed)</td></tr><tr><td>Modifiers</td><td>Stat <code>…Health</code>, Rate Add, <strong>-2</strong></td><td>Stat <code>…Radiation</code>, Rate Add, <strong>11</strong></td></tr></tbody></table></div>
+<h3 id="63-create-the-stat">6.3 Create the stat</h3>
+<p>A Data Asset of class <strong>LTP Stat Data</strong>, named <code>DA_Stat_Radiation</code>:</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Property</th><th>Value</th><th>Why</th></tr></thead><tbody><tr><td>Stat Tag</td><td><code>LTP.Stats.Stat.Radiation</code></td><td></td></tr><tr><td>Display Name</td><td>Radiation</td><td></td></tr><tr><td>Min / Max / Start Value</td><td>0 / 100 / <strong>0</strong></td><td>starts clean</td></tr><tr><td>Base Rate Per Second</td><td><strong>-1</strong></td><td>goes away slowly</td></tr><tr><td>Warn When</td><td><strong>High</strong></td><td>the bar turns red when it is high</td></tr><tr><td>Visibility</td><td>Owner Only</td><td>other players do not need it</td></tr><tr><td>Thresholds</td><td>Above, Value <strong>50</strong>, Clear Margin <strong>10</strong>, Effect <code>DA_Effect_Irradiated</code></td><td>starts at 50 and stops below 40</td></tr></tbody></table></div>
+<h3 id="64-add-it-to-your-profile">6.4 Add it to your profile</h3>
+<p>Duplicate <code>DA_LTP_StatsProfile_Survival</code> into your project, add <code>DA_Stat_Radiation</code> to <strong>Stats</strong>, and set the copy as the <em>Profile</em> of your character. The HUD shows the new bar without any other change.</p>
+<h3 id="65-create-the-contaminated-area">6.5 Create the contaminated area</h3>
+<p>An Actor Blueprint with a Box Collision. <code>Apply Effect</code> and <code>Remove Effect</code> must run on the server:</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code data-lang="">On Component Begin Overlap → Switch Has Authority (Authority)
+    → Get Stats Component (Other Actor) → Is Valid → Apply Effect (DA_Effect_InRadiation)
+
+On Component End Overlap   → Switch Has Authority (Authority)
+    → Get Stats Component (Other Actor) → Is Valid → Remove Effect (DA_Effect_InRadiation)</code></pre></div>
+<h3 id="66-the-result">6.6 The result</h3>
+<ul><li>Inside, radiation rises by 10 per second (+11 from the area, -1 from the stat). After 5 seconds it reaches 50 and <em>Irradiated</em> starts: -2 health per second.</li><li>Outside, it goes down by 1 per second, and <em>Irradiated</em> ends when it is below 40.</li><li>For pills, create a consumable with the instant change <em>Radiation, -40</em>.</li></ul>
+<p>To test it without the area, open the console and type <code>ltp.stats.set Radiation 60</code>.</p>
+<h2 id="7-stat-reference">7. Stat reference</h2>
+<p>Class <strong>LTP Stat Data</strong>. One asset per stat.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Property</th><th>Description</th></tr></thead><tbody><tr><td>Stat Tag</td><td>Identity of the stat. It must be unique in the profile</td></tr><tr><td>Display Name, Icon, Bar Color</td><td>How the HUD shows it</td></tr><tr><td>Show In HUD</td><td>Creates a bar for it</td></tr><tr><td>Warn When</td><td>When the bar uses its warning color: <em>Low</em> (health), <em>High</em> (radiation), <em>Low Or High</em> (temperature) or <em>Never</em></td></tr><tr><td>Display Decimals, Display Unit</td><td>Number format. With a unit, the HUD shows <code>36 °C</code> instead of <code>75 / 100</code></td></tr><tr><td>Min / Max / Start Value</td><td>Range and initial value. Modifiers can change the maximum during play</td></tr><tr><td>Behavior</td><td><em>Standard</em>, or <em>Follow Environment Temperature</em> (see <a href="#12-temperature">section 12</a>)</td></tr><tr><td>Base Rate Per Second</td><td>Change per second without modifiers. Negative drains, positive regenerates</td></tr><tr><td>Regen Delay</td><td>Seconds without regeneration after the stat goes down. Typical for stamina</td></tr><tr><td>Adapt Rate, Comfort Temperature</td><td>Only for temperature stats</td></tr><tr><td>Visibility</td><td><em>Everyone</em>, or <em>Owner Only</em></td></tr><tr><td>Thresholds</td><td>Effects that are applied while the value is past a limit</td></tr></tbody></table></div>
+<p><strong>Threshold properties</strong></p>
+<div class="scroll"><table class="stack"><thead><tr><th>Property</th><th>Description</th></tr></thead><tbody><tr><td>Comparison</td><td><em>Below</em> (at or below the value) or <em>Above</em> (at or above it)</td></tr><tr><td>Value</td><td>The limit</td></tr><tr><td>Value Is Percent</td><td>The limit is a percentage (0–100) of the range</td></tr><tr><td>Clear Margin</td><td>How far the value must go back before the effect ends</td></tr><tr><td>Effect</td><td>Use an effect with Duration 0, so it lasts as long as the condition</td></tr></tbody></table></div>
+<p><strong>How the change per second is calculated</strong></p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code data-lang="">rate = (Base Rate + sum of all Rate Add) × product of all Rate Multiplier</code></pre></div>
+<p>While the regeneration delay is active, the positive parts do not count. In a stat with a Regen Delay, a negative <em>Rate Add</em> (sprinting) also stops the regeneration.</p>
+<p><strong>Values of the example stats</strong></p>
+<div class="scroll"><table class="stack"><thead><tr><th>Stat</th><th>Range</th><th>Per second</th><th>Thresholds</th></tr></thead><tbody><tr><td>Health</td><td>0–100</td><td>0</td><td>death at 0</td></tr><tr><td>Stamina</td><td>0–100</td><td>+12 after 1.5 s</td><td>at 0 → Exhausted, until it recovers past 25</td></tr><tr><td>Hunger</td><td>0–100</td><td>-0.25</td><td>at 0 → Starving</td></tr><tr><td>Thirst</td><td>0–100</td><td>-0.35</td><td>at 0 → Dehydrated</td></tr><tr><td>Temperature</td><td>-30–60 °C</td><td>up to 3 °C towards the place</td><td>5 → Cold, -5 → Freezing, 35 → Hot, 45 → Heatstroke</td></tr><tr><td>Oxygen</td><td>0–100</td><td>+20</td><td>at 0 → Suffocating</td></tr></tbody></table></div>
+<p>These values are quick, so you can see everything in a few minutes. For a real game, lower the rates: hunger at -0.05 lasts about 33 minutes.</p>
+<h2 id="8-status-effect-reference">8. Status effect reference</h2>
+<p>Class <strong>LTP Status Effect Data</strong>.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Property</th><th>Description</th></tr></thead><tbody><tr><td>Effect Tag</td><td>Identity. The owner has this tag while the effect is active</td></tr><tr><td>Display Name, Description, Icon</td><td>For the HUD and your own UI</td></tr><tr><td>Is Negative</td><td>Red in the default HUD. <code>Revive</code> and <code>Remove All Effects</code> can remove only negative effects</td></tr><tr><td>Show In HUD</td><td>Shows an icon</td></tr><tr><td>Duration</td><td>Seconds. 0 = no time limit</td></tr><tr><td>Stacking</td><td>What happens if it is applied again: <em>Refresh Duration</em>, <em>Add Stack And Refresh</em> or <em>Ignore If Active</em></td></tr><tr><td>Max Stacks</td><td>Limit of stacks</td></tr><tr><td>Instant Changes</td><td>Applied once at the start, and once for each new stack</td></tr><tr><td>Modifiers</td><td>Changes while it is active (see below)</td></tr><tr><td>Granted Tags</td><td>Extra tags for the owner</td></tr><tr><td>Blocked By Tags</td><td>The effect cannot start while the owner has any of these tags (immunity)</td></tr><tr><td>Remove Effects With Tags</td><td>Effects that end when this one starts. <em>Bandaged</em> removes <em>Bleeding</em> this way</td></tr><tr><td>Visibility</td><td>Who receives the effect with its time and stacks. Its <strong>tags are always public</strong></td></tr></tbody></table></div>
+<p><strong>Modifier types</strong></p>
+<div class="scroll"><table class="stack"><thead><tr><th>Type</th><th>Result</th></tr></thead><tbody><tr><td>Rate Add</td><td>Adds Value per second. Negative drains</td></tr><tr><td>Rate Multiplier</td><td>Multiplies the rate of the stat. 0.5 = half as fast</td></tr><tr><td>Max Add</td><td>Adds to the maximum. <em>Well fed</em> gives +20 maximum health</td></tr><tr><td>Max Multiplier</td><td>Multiplies the maximum</td></tr><tr><td>Insulation Cold / Insulation Heat</td><td>Degrees of protection, for temperature stats</td></tr></tbody></table></div>
+<p>With <em>Scale With Stacks</em>, 3 stacks of a -1.5 <em>Rate Add</em> remove 4.5 per second.</p>
+<p><strong>What effects do not do.</strong> An effect changes stats and gives tags. To slow the character down, block an action or play a sound, use <strong>On Effect Applied</strong> and <strong>On Effect Removed</strong>, or check the tag with <strong>Has State Tag</strong>. The demo character does this: it cannot sprint while it has the <em>Exhausted</em> tag.</p>
+<h2 id="9-consumables">9. Consumables</h2>
+<p>Class <strong>LTP Consumable Data</strong>: <em>Display Name</em>, <em>Icon</em>, <em>Instant Changes</em> and <em>Effects</em>, each with a <strong>Chance</strong> from 0 to 1.</p>
+<ul><li>Use it with <code>Apply Consumable</code> on the component, or <code>Apply Consumable To Actor</code>. Both run on the server.</li><li>It returns false if the character is dead.</li><li>To heal over time, use an effect with a <em>Rate Add</em> on health and a duration. <em>Bandaged</em> is an example.</li></ul>
+<h2 id="10-profile-reference">10. Profile reference</h2>
+<p>Class <strong>LTP Stats Profile</strong>. The set of stats of one kind of actor. Make one for players, another for animals, and so on.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Property</th><th>Description</th></tr></thead><tbody><tr><td>Stats</td><td>The stats, in the order of the HUD</td></tr><tr><td>Starting Effects</td><td>Effects applied when the component starts</td></tr><tr><td>Health Stat</td><td>The owner dies when this stat reaches its minimum. Empty = never dies</td></tr><tr><td>Stop Simulation When Dead</td><td>While dead, stats and effect times are paused</td></tr><tr><td>Listen To Engine Damage</td><td><code>Apply Damage</code> and similar engine nodes remove health</td></tr><tr><td>Damage Resistances</td><td>Per damage type: 0 = full damage, 0.5 = half, 1 = immune. Negative values increase it. Child damage types use the value of their parent</td></tr></tbody></table></div>
+<p><em>Right click → Asset Actions → Validate Assets</em> finds missing tags, repeated stats and wrong ranges.</p>
+<h2 id="11-temporary-modifiers-sprint-armor-backpacks">11. Temporary modifiers: sprint, armor, backpacks</h2>
+<p>Use <strong>Add Modifier</strong> when something changes a stat but is not a status effect. <em>Source</em> is any name you choose:</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code data-lang="">Start sprint (server) → Add Modifier (Source &quot;Sprint&quot;, Stamina, Rate Add, -15)
+Stop sprint (server)  → Remove Modifiers By Source (&quot;Sprint&quot;)
+
+Equip coat (server)   → Add Modifier (Source &quot;Coat&quot;, Temperature, Insulation Cold, 15)
+Remove coat (server)  → Remove Modifiers By Source (&quot;Coat&quot;)</code></pre></div>
+<ul><li>Adding from the same source again <strong>adds another modifier</strong>; it does not replace the first one. Remove the source first if you want to replace it.</li><li><em>Duration</em> makes it end by itself. A negative value (the default) keeps it until you remove it.</li><li>Modifiers do not appear in the HUD and are not saved.</li></ul>
+<h2 id="12-temperature">12. Temperature</h2>
+<p>The temperature of a place is calculated in this order:</p>
+<ol><li><strong>World:</strong> your provider, or <em>Set World Base Temperature</em>, or the project setting (20 °C).</li><li><strong>Volumes</strong> (<code>LTP Temperature Volume</code>): <em>Override</em> replaces the world temperature, and the highest priority wins. <em>Add</em> then adds degrees.</li><li><strong>Sources</strong> (<code>LTP Temperature Source</code> component): each one adds its degrees, at full strength inside <em>Inner Radius</em> and down to 0 at <em>Radius</em>. Negative values cool.</li></ol>
+<p>A stat with the behavior <em>Follow Environment Temperature</em> moves towards that temperature by <em>Adapt Rate</em> degrees per second. Insulation brings it closer to <em>Comfort Temperature</em> but never past it: with 15 of cold insulation, a place at -5 °C feels like 10 °C.</p>
+<p><strong>Campfire:</strong> add an <code>LTP Temperature Source</code> to your actor and call <em>Set Source Enabled</em> on the server.</p>
+<p><strong>Weather or day/night:</strong></p>
+<ol><li>In your weather actor, <em>Class Settings → Interfaces → Add → LTP Temperature Provider</em>.</li><li>Implement <em>Get Ambient Temperature</em> and return the degrees for the location.</li><li>In its Begin Play, on the server, call <em>Set World Temperature Provider</em> with <em>Self</em>.</li></ol>
+<p>If you only need one value for the whole world, call <em>Set World Base Temperature</em> on the server when it changes.</p>
+<h2 id="13-damage-death-and-revive">13. Damage, death and revive</h2>
+<ul><li>The engine's <strong>Apply Damage</strong> already works if <em>Listen To Engine Damage</em> is on. You can also call <em>Apply Damage</em> on the component. It returns the damage after resistances.</li><li>When the <em>Health Stat</em> reaches its minimum, the owner gets the tag <code>LTP.Stats.State.Dead</code> and <strong>On Death</strong> fires on the server and on the clients.</li><li>The plugin does not touch the character: use <em>On Death</em> for the ragdoll, the animation or the respawn.</li><li><strong>Revive (Health Percent, Remove Negative Effects)</strong> brings the owner back. <strong>Reset Stats</strong> goes back to the start values.</li><li>When a new character is spawned after death, it starts with the values of its profile.</li></ul>
+<p><strong>Reviving a teammate</strong> is not included, but you can connect it: when your interaction or your inventory item finishes, call <code>Revive</code> on the component of the dead character, on the server.</p>
+<h2 id="14-hud">14. HUD</h2>
+<p>The component creates the HUD for the local player. Turn it off with <strong>Create HUD</strong>, or choose another one with <strong>HUD Widget Class</strong>.</p>
+<p><strong>Restyle it</strong></p>
+<ol><li>Duplicate <code>WBP_LTP_StatsHUD</code>, <code>WBP_LTP_StatBar</code> or <code>WBP_LTP_StatusEffectIcon</code> into your project and edit the copy.</li><li>Keep the names of the widgets in this table.</li><li>Choose your copies in <em>Project Settings → Plugins → LTP Survival Stats</em>, or in <em>HUD Widget Class</em> of the component and in <em>Stat Bar Class</em> and <em>Effect Icon Class</em> of the HUD.</li></ol>
+<div class="scroll"><table class="stack"><thead><tr><th>Widget Blueprint</th><th>Parent class</th><th>Required</th><th>Optional</th></tr></thead><tbody><tr><td>HUD</td><td>LTP Stats HUD Widget</td><td><code>StatsBox</code>, <code>EffectsBox</code> (any panel)</td><td></td></tr><tr><td>Bar</td><td>LTP Stat Bar Widget</td><td><code>Bar</code> (Progress Bar), <code>NameText</code> (Text)</td><td><code>ValueText</code> (Text), <code>IconImage</code> (Image)</td></tr><tr><td>Effect</td><td>LTP Status Effect Icon Widget</td><td><code>IconImage</code> (Image)</td><td><code>StackText</code>, <code>TimeText</code>, <code>NameText</code> (Text), <code>Frame</code> (Border)</td></tr></tbody></table></div>
+<ul><li>Colors: <em>Low Threshold</em> and <em>Low Color</em> in the bar; <em>Negative Color</em> and <em>Positive Color</em> in the effect icon.</li><li>Blueprint events: <code>On Bar Refreshed</code>, <code>On Stat Assigned</code>, <code>On Effect Assigned</code>, <code>On HUD Rebuilt</code>, <code>On Owner Death</code> and <code>On Owner Revived</code>.</li><li>For your own widget, read <code>Get Display Value</code> and <code>Get Percent</code>: they move smoothly between server updates.</li><li>For a health bar over other players, make a widget with a bar and call <code>Set Stat</code> with their component. The stat must be visible to <em>Everyone</em>.</li></ul>
+<h2 id="15-save-and-load">15. Save and load</h2>
+<ol><li>In your <strong>SaveGame</strong> Blueprint, add a variable of type <strong>LTP Stats Snapshot</strong>.</li><li>Save, on the server: <em>LTP Stats → Get Snapshot</em> → set the variable → <em>Save Game to Slot</em>.</li><li>Load, on the server: <em>Load Game from Slot</em> → <em>LTP Stats → Restore Snapshot</em>.</li></ol>
+<ul><li><strong>Saved:</strong> values, effects with their stacks and remaining time, and whether the character is dead.</li><li><strong>Not saved:</strong> modifiers from <em>Add Modifier</em>. Add them again when you load the equipment, <strong>before</strong> you restore the snapshot if they raise a maximum.</li><li>Threshold effects such as <em>Starving</em> are not stored, because they come back by themselves.</li><li>In multiplayer, save one snapshot per player. A dedicated server can store them all in one SaveGame, in a map from player id to snapshot.</li></ul>
+<h2 id="16-multiplayer">16. Multiplayer</h2>
+<ul><li><strong>The server decides.</strong> Every function that changes something runs only on the server. On a client it changes nothing.</li><li><strong>Clients</strong> receive each value with its rate and calculate the rest, so bars move smoothly with few messages. Corrections blend in over 0.25 s.</li><li><strong>Visibility:</strong> <em>Owner Only</em> stats and effects are sent only to the player who owns the character. State tags are always public.</li><li><strong>Late join:</strong> a player who joins later receives the current values, effects and deaths.</li></ul>
+<div class="scroll"><table class="stack"><thead><tr><th>Do this on the server</th><th>You can do this anywhere</th></tr></thead><tbody><tr><td>Try Consume, Modify Value, Set Value</td><td>Get Value, Get Display Value, Get Percent, Can Afford</td></tr><tr><td>Apply / Remove Effect, Add Modifier</td><td>Has Effect, Has State Tag, Get Active Effects</td></tr><tr><td>Apply Consumable, Apply Damage, Kill, Revive</td><td>Is Dead, and all events except On Damaged</td></tr><tr><td>Get and Restore Snapshot</td><td></td></tr></tbody></table></div>
+<p>If the player starts the action, send it to the server first with your own <em>Run on Server</em> event, and check there that the action is allowed.</p>
+<aside>Stamina is not predicted on the client in version 1.0. With high latency, an action that depends on <code>Try Consume</code> waits for the server. For instant feedback, check <code>Can Afford</code> on the client, start the animation, and let the server confirm.</aside>
+<h2 id="17-component-reference">17. Component reference</h2>
+<p><strong>Settings:</strong> Profile · Update Interval Override · Create HUD · HUD Widget Class · HUD Z Order.</p>
+<p><strong>Read</strong></p>
+<div class="scroll"><table class="stack"><thead><tr><th>Function</th><th>Result</th></tr></thead><tbody><tr><td>Has Stat</td><td>False on a client for the private stats of another player</td></tr><tr><td>Get Value / Get Display Value</td><td>Last update / calculated for this moment (for UI)</td></tr><tr><td>Get Min Value, Get Max Value, Get Percent, Get Rate</td><td>Range, 0–1 and change per second</td></tr><tr><td>Get All Stats, Get Stat Data</td><td>Lists for your own UI</td></tr><tr><td>Can Afford</td><td>True if the value is at least the amount</td></tr><tr><td>Has Effect, Get Effect Stacks, Get Effect Remaining Time, Get Active Effects</td><td>Active effects</td></tr><tr><td>Has State Tag, Get State Tags</td><td>Tags. A parent tag matches all its children</td></tr><tr><td>Is Dead, Get Environment Temperature</td><td></td></tr></tbody></table></div>
+<p><strong>Change (server)</strong></p>
+<div class="scroll"><table class="stack"><thead><tr><th>Function</th><th>Result</th></tr></thead><tbody><tr><td>Modify Value, Set Value</td><td>Add an amount / set a value, inside the range</td></tr><tr><td>Try Consume</td><td>Spends if there is enough and returns true</td></tr><tr><td>Apply Effect</td><td>Optional stacks and duration. Returns a handle</td></tr><tr><td>Remove Effect, Remove Effect By Handle, Remove Effects With Tag, Remove All Effects</td><td>End effects</td></tr><tr><td>Add Modifier, Remove Modifiers By Source, Has Modifier From Source</td><td>See <a href="#11-temporary-modifiers-sprint-armor-backpacks">section 11</a></td></tr><tr><td>Apply Consumable, Apply Damage, Kill, Revive, Reset Stats</td><td></td></tr><tr><td>Get Snapshot, Restore Snapshot</td><td>See <a href="#15-save-and-load">section 15</a></td></tr></tbody></table></div>
+<p><strong>Events</strong></p>
+<div class="scroll"><table class="stack"><thead><tr><th>Event</th><th>When</th></tr></thead><tbody><tr><td>On Stat Changed</td><td>A value changed. On clients, when an update arrives</td></tr><tr><td>On Stat Depleted / On Stat Full</td><td>A stat reached its minimum / maximum</td></tr><tr><td>On Effect Applied / Removed / Stacks Changed</td><td></td></tr><tr><td>On Damaged</td><td>Server only</td></tr><tr><td>On Death / On Revived</td><td></td></tr></tbody></table></div>
+<p><strong>LTP Stats Library</strong> (any Blueprint): Get Stats Component, Get Stat Value, Apply Effect To Actor, Apply Consumable To Actor, Get Temperature At Location, Set World Base Temperature, Set World Temperature Provider, Format Stat Value.</p>
+<h2 id="18-project-settings">18. Project settings</h2>
+<p><em>Project Settings → Plugins → LTP Survival Stats</em></p>
+<div class="scroll"><table class="stack"><thead><tr><th>Setting</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td>Update Interval</td><td>0.5 s</td><td>Time between two simulation steps on the server</td></tr><tr><td>Client Smooth Time</td><td>0.25 s</td><td>Time in which bars blend to a correction from the server</td></tr><tr><td>Replication Tolerance Percent</td><td>1</td><td>A stat is sent when its rate or maximum changes, or when it differs from what clients calculate by more than this</td></tr><tr><td>Default Ambient Temperature</td><td>20 °C</td><td>World temperature without a provider</td></tr><tr><td>Default HUD / Bar / Icon Widget Class</td><td>plugin widgets</td><td>Used when the component or the HUD does not choose its own</td></tr></tbody></table></div>
+<h2 id="19-debugging">19. Debugging</h2>
+<p><code>ltp.stats.debug</code>: <strong>1</strong> shows values, rates, effects and modifiers of the local player; <strong>2</strong> also shows short values over every actor with stats; <strong>3</strong> also writes thresholds and effects to the log of the server.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Command</th><th>Result</th></tr></thead><tbody><tr><td><code>ltp.stats.set Hunger 10</code></td><td>Sets a stat (last part of the tag, full tag or display name)</td></tr><tr><td><code>ltp.stats.effect Poisoned</code></td><td>Applies an effect that is already loaded, or one by its full path</td></tr><tr><td><code>ltp.stats.clear</code></td><td>Removes all effects</td></tr><tr><td><code>ltp.stats.kill</code>, <code>ltp.stats.revive</code>, <code>ltp.stats.reset</code></td><td></td></tr><tr><td><code>ltp.stats.temp</code></td><td>Writes the temperature of the place to the log</td></tr></tbody></table></div>
+<p>From a client, these commands run on the server. They are cheats: they do not exist in Shipping builds.</p>
+<h2 id="20-performance">20. Performance</h2>
+<ul><li>There is no Tick. The component wakes up every <em>Update Interval</em>, or exactly when an effect, a modifier or the regeneration delay ends. While the owner is dead it does not run.</li><li>One update of a character with the six example stats took between <strong>1 and 2.5 microseconds</strong> on our development PC (UE 5.5 editor, Development build). The test is included: <code>LTP.SurvivalStats.Simulation.Performance</code>.</li><li>For many AI characters, use a profile with fewer stats and a longer <em>Update Interval Override</em>, for example 1 s.</li></ul>
+<h2 id="21-demo-character">21. Demo character</h2>
+<p><code>LTPStatsDemoCharacter</code> is a small example for the demo map: sprint, jump cost, campfire, first and third person. It uses basic engine shapes. It is an example, not a base for your game: add the <strong>LTP Stats</strong> component to your own character instead.</p>
+<p>To see the demo with your own mesh, add this to <code>Config/DefaultGame.ini</code> of your project:</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code data-lang="">[/Script/LTPSurvivalStats.LTPStatsDemoCharacter]
+CharacterMesh=/Game/YourPath/YourMesh.YourMesh
+CharacterAnimClass=/Game/YourPath/YourAnimBP.YourAnimBP_C</code></pre></div>
+<h2 id="22-extending-in-c-and-using-it-next-to-gas">22. Extending in C++ and using it next to GAS</h2>
+<ul><li>Add <code>&quot;LTPSurvivalStats&quot;</code> to the module dependencies in your <code>Build.cs</code>.</li><li>The main class is <code>ULTPStatsComponent</code>. The example tags are in the namespace <code>LTPStatsTags</code> (<code>LTPStatsTags.h</code>).</li><li>The widget and data classes can be extended in C++ or Blueprint.</li></ul>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code data-lang="">#include &quot;LTPStatsComponent.h&quot;
+#include &quot;LTPStatsTags.h&quot;
+
+if (HasAuthority() &amp;&amp; Stats-&gt;TryConsume(LTPStatsTags::Stat_Stamina, 20.f))
+{
+    PerformAttack();
+}</code></pre></div>
+<p><strong>Gameplay Ability System.</strong> This plugin does not use GAS and does not conflict with it. If your game uses GAS for combat, keep each value in one place only: for example, health in GAS and hunger, thirst and temperature here. To do that, leave <em>Health Stat</em> empty and use <em>On Effect Applied</em> to start the damage of your own Gameplay Effect.</p>
+<h2 id="23-faq-and-troubleshooting">23. FAQ and troubleshooting</h2>
+<p><strong>The HUD does not appear.</strong> Check that <em>Create HUD</em> is on, that <em>Profile</em> is set, and that the character is controlled by the local player.</p>
+<p><strong>Nothing happens when I call a function on a client.</strong> Functions that change stats run only on the server. Use a <em>Run on Server</em> event.</p>
+<p><strong>The maximum health is 120.</strong> <em>Well fed</em> adds 20 to the maximum for 30 seconds. Change or remove the <em>Max Add</em> modifier in your copy of the effect.</p>
+<p><strong>Dirty water did not poison me.</strong> Its chance is 50%. Change <em>Chance</em> in your copy of the consumable.</p>
+<p><strong>My effect ends while the player is still in the area.</strong> Use Duration 0 and remove the effect on exit, or apply it again every few seconds.</p>
+<p><strong>My bar is red when it is empty, and that is good.</strong> Set <em>Warn When</em> to <em>High</em> in the stat.</p>
+<p><strong>My new stat does not appear.</strong> Add it to the <em>Stats</em> list of the profile that your character uses, and check <em>Show In HUD</em>.</p>
+<p><strong>The client shows 0 for the hunger of another player.</strong> Hunger is <em>Owner Only</em>. Change <em>Visibility</em> to <em>Everyone</em> if you want to show it.</p>
+<p><strong>The bar goes down again after I release sprint.</strong> Remove the modifier with the same <em>Source</em> name that you used to add it, on the server.</p>
+<p><strong>Can I use it on animals, vehicles or doors?</strong> Yes. The component works on any replicated actor. The HUD is only created for a local player.</p>
+<p><strong>Can I use it with LTP Interaction?</strong> Yes, but it is not required. Call <em>Apply Consumable</em> or <em>Apply Effect</em> from the interaction events.</p>
+<h2 id="24-changelog">24. Changelog</h2>
+<p><strong>1.0.0</strong></p>
+<ul><li>First release.</li></ul>
+<p><strong>Support:</strong> <a href="https://github.com/phantomire/docs/issues">report an issue</a> · <a href="https://discord.gg/Zs7TFnNnXB">Discord community</a></p>
+<p>© LT Products. All Rights Reserved.</p></article></div><footer><span>© LT Products. Documentation for Unreal Engine plugins.</span><a href="https://github.com/phantomire/docs/issues">Report an issue</a> · <a href="https://discord.gg/Zs7TFnNnXB">Discord community</a></footer><script>{
+for(const c of document.querySelectorAll('.stack td')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}
+for(const b of document.querySelectorAll('.copy'))b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(b.nextElementSibling.textContent);b.textContent='Copied'}catch(e){b.textContent='Select and copy'}setTimeout(()=>b.textContent='Copy',1500)});
+const links=[...document.querySelectorAll('.toc a')];
+if(links.length&&'IntersectionObserver'in window){const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){links.forEach(l=>l.classList.toggle('on',l.hash==='#'+e.target.id))}},{rootMargin:'0px 0px -75% 0px'});
+document.querySelectorAll('article h2[id]').forEach(h=>io.observe(h))}
+}</script></body></html>
