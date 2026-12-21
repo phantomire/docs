@@ -1,0 +1,62 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LT Products docs</title><meta name="claude:search" content="Documentation website of LT Products, a maker of Unreal Engine gameplay plugins. Lists the products, such as LTP Interaction, with links to their full guides. Dark header with an orange accent."><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet"><style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e121a);--ink:light-dark(#151a22,#e9edf3);--mute:light-dark(#5b6573,#9aa5b4);
+--line:light-dark(#e3e7ee,#232a36);--soft:light-dark(#f4f6f9,#151b26);--panel:#0e121a;--acc:#ff8c1a;--acc-ink:light-dark(#b85a00,#ffa64d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Roboto,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--acc-ink)}
+img{max-width:100%;height:auto;display:block}
+header{background:var(--panel);color:#fff;padding:14px max(5vw,16px);display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+header a{color:#fff;text-decoration:none}
+.brand{font-weight:700;font-size:18px;display:flex;align-items:center;gap:10px}
+.brand i{width:8px;height:24px;background:var(--acc);display:inline-block}
+header nav{display:flex;gap:18px;margin-left:auto;font-size:15px;flex-wrap:wrap}
+.hero{background:var(--panel);color:#fff;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:center;gap:clamp(20px,4vw,56px);
+padding:clamp(28px,5vw,72px) max(5vw,16px)}
+.hero h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:8px 0 16px}
+.hero p{color:#c8d0da;font-size:18px;max-width:34em;margin:0 0 22px}
+.kick{color:var(--acc);font-weight:700;font-size:15px}
+.hero img{border-radius:10px;box-shadow:0 20px 60px #0008}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:8px;font-weight:700;text-decoration:none;background:var(--acc);color:#14100a}
+.btn.ghost{background:transparent;color:#fff;outline:2px solid #ffffff55}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px;max-width:1240px;margin:auto}
+.card{border:1px solid var(--line);border-radius:12px;padding:22px;background:var(--bg);display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit}
+a.card:hover{border-color:var(--acc)}
+.card h3{margin:0;font-size:21px}
+.card p{margin:0;color:var(--mute)}
+.tag{align-self:flex-start;font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--soft);color:var(--mute)}
+.tag.on{background:var(--acc);color:#14100a}
+h2.sec{max-width:1240px;margin:0 auto 20px;font-size:32px;line-height:1.1}
+.doc{display:grid;grid-template-columns:260px minmax(0,1fr);gap:48px;max-width:1240px;margin:auto;padding:40px max(5vw,16px) 80px}
+.toc{position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);overflow:auto;font-size:14px;border-left:2px solid var(--line);padding-left:16px}
+.toc a{display:block;color:var(--mute);text-decoration:none;padding:4px 0}
+.toc a:hover,.toc a.on{color:var(--acc-ink)}
+article{max-width:780px}
+article h1{font-size:clamp(32px,4vw,44px);line-height:1.05;margin:0 0 12px}
+article h2{font-size:28px;line-height:1.15;margin:56px 0 14px;padding-top:12px;border-top:1px solid var(--line)}
+article h3{font-size:20px;margin:32px 0 10px}
+article code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}
+.code{position:relative;margin:16px 0}
+pre{background:var(--panel);color:#e9edf3;padding:18px;border-radius:10px;overflow-x:auto;font-size:14px;line-height:1.5}
+pre code{background:none;padding:0;color:inherit}
+.copy{position:absolute;top:8px;right:8px;min-height:32px;padding:0 12px;border:0;border-radius:6px;background:#2a3342;color:#fff;font:600 13px Roboto,sans-serif;cursor:pointer}
+.copy:focus-visible,.btn:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+aside{background:var(--soft);border-left:4px solid var(--acc);padding:14px 18px;border-radius:0 8px 8px 0;margin:18px 0}
+.scroll{overflow-x:auto;margin:16px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--soft)}
+footer{background:var(--panel);color:#9aa5b4;padding:28px max(5vw,16px);font-size:14px;display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
+footer a{color:#fff}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.doc{grid-template-columns:1fr;gap:0}.toc{display:none}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700}.stack td:empty{display:none}}
+</style></head><body><header><a class="brand" href="index.html"><i></i>LT Products</a><nav><a href="index.html#products">Products</a><a href="interaction/index.html">LTP Interaction</a></nav></header><section class="hero"><div><span class="kick">Unreal Engine 5.5 – 5.9 · C++ &amp; Blueprint</span><h1>Gameplay systems for multiplayer games</h1><p>Modular Unreal Engine plugins by LT Products: server-authoritative, Blueprint friendly, without Tick, each one working on its own. Every product comes with a demo map and full documentation.</p><div class="btns"><a class="btn" href="interaction/index.html">Read the LTP Interaction docs</a><a class="btn ghost" href="#products">All products</a></div></div><img src="img/interaction_cover.jpg" alt="LTP Interaction: a character in front of a highlighted door with the Open and Knock prompt" width="1600" height="900"></section><section class="band" id="products"><h2 class="sec">Products</h2><div class="grid"><a class="card" href="interaction/index.html"><span class="tag on">Free</span><h3>LTP Interaction</h3><p>Server-authoritative interaction system: Instant, Hold and Toggle, several options per object, conditions, occupancy, outline highlight and a gamepad-ready prompt.</p></a><div class="card"><span class="tag">Coming soon</span><h3>LTP Survival Stats</h3><p>Health, stamina, hunger, thirst, temperature and status effects, replicated and data driven.</p></div><div class="card"><span class="tag">Coming soon</span><h3>LTP Inventory</h3><p>Grid and slot inventory, hotbar, equipment and containers for multiplayer games.</p></div><div class="card"><span class="tag">Coming soon</span><h3>LTP Crafting</h3><p>Recipes, crafting stations and resource gathering.</p></div><div class="card"><span class="tag">Coming soon</span><h3>LTP Building</h3><p>Snapping building pieces with stability and permissions.</p></div></div></section><footer><span>© LT Products. Documentation for Unreal Engine plugins.</span></footer><script>{
+for(const c of document.querySelectorAll('.stack td')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}
+for(const b of document.querySelectorAll('.copy'))b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(b.nextElementSibling.textContent);b.textContent='Copied'}catch(e){b.textContent='Select and copy'}setTimeout(()=>b.textContent='Copy',1500)});
+const links=[...document.querySelectorAll('.toc a')];
+if(links.length&&'IntersectionObserver'in window){const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){links.forEach(l=>l.classList.toggle('on',l.hash==='#'+e.target.id))}},{rootMargin:'0px 0px -75% 0px'});
+document.querySelectorAll('article h2[id]').forEach(h=>io.observe(h))}
+}</script></body></html>
